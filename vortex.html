@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEAM VORTEX | FinTech</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f3f6fc;
+    color: #18243a;
+}
+
+header {
+    background: #101d35;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h2 {
+    font-size: 24px;
+}
+
+header span {
+    color: #ffb32c;
+}
+
+header p {
+    color: #c6d0df;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #718096;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #172c4a0d;
+}
+
+.card p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.card h2 {
+    margin-top: 12px;
+    font-size: 25px;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #172c4a0d;
+    margin-bottom: 20px;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+label {
+    display: block;
+    margin: 13px 0 7px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2865d8;
+}
+
+button {
+    background: #245bd1;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 16px;
+}
+
+button:hover {
+    background: #1746aa;
+}
+
+.progress-bg {
+    width: 100%;
+    height: 13px;
+    background: #e8edf5;
+    border-radius: 20px;
+    margin: 17px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#2865d8,#31c9a0);
+    border-radius: 20px;
+    transition: width .5s;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #718096;
+}
+
+.result {
+    background: #eef5ff;
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.reminder {
+    background: #fff7e8;
+    padding: 20px;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #718096;
+    font-size: 13px;
+}
+
+@media(max-width:700px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h2>TEAM <span>VORTEX</span></h2>
+        <p>FINTECH | SMART SAVINGS ASSISTANT</p>
+    </div>
+    <p>Save Smart. Achieve More.</p>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome to Savings Assistant 👋</h1>
+        <p>Plan your savings, track your progress and achieve your dreams.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <p>🎯 Savings Target</p>
+            <h2 id="targetDisplay">₹0</h2>
+        </div>
+
+        <div class="card">
+            <p>💰 Amount Saved</p>
+            <h2 id="savedDisplay">₹0</h2>
+        </div>
+
+        <div class="card">
+            <p>📊 Remaining Amount</p>
+            <h2 id="remainingDisplay">₹0</h2>
+        </div>
+
+        <div class="card">
+            <p>📈 Savings Progress</p>
+            <h2 id="percentageDisplay">0%</h2>
+        </div>
+    </div>
+
+    <div class="main-grid">
+
+        <div>
+            <div class="section">
+                <h2>🎯 Set Your Savings Goal</h2>
+
+                <label>What are you saving for?</label>
+                <input type="text" id="goalName"
+                placeholder="Example: New Laptop">
+
+                <label>Target Amount (₹)</label>
+                <input type="number" id="target"
+                placeholder="Enter target amount" min="1">
+
+                <label>Already Saved (₹)</label>
+                <input type="number" id="saved"
+                placeholder="Enter saved amount" min="0">
+
+                <label>Monthly Savings (₹)</label>
+                <input type="number" id="monthly"
+                placeholder="How much can you save monthly?" min="0">
+
+                <label>Target Date</label>
+                <input type="date" id="targetDate">
+
+                <button onclick="setGoal()">Create Savings Goal</button>
+            </div>
+
+            <div class="section">
+                <h2>💵 Add Your Savings</h2>
+
+                <label>Enter Amount (₹)</label>
+                <input type="number" id="addAmount"
+                placeholder="Enter amount" min="1">
+
+                <button onclick="addSavings()">Add Savings</button>
+            </div>
+        </div>
+
+        <div>
+            <div class="section">
+                <h2>📊 Your Savings Progress</h2>
+
+                <h3 id="goalTitle">No Goal Created</h3>
+
+                <div class="progress-bg">
+                    <div class="progress-fill"
+                    id="progressBar"></div>
+                </div>
+
+                <div class="progress-text">
+                    <span id="savedText">₹0 Saved</span>
+                    <span id="progressText">0%</span>
+                </div>
+
+                <div class="result" id="calculation">
+                    Create a goal to see your savings calculation.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🔔 Smart Savings Reminder</h2>
+
+                <div class="reminder" id="reminderText">
+                    Start your savings journey today!
+                    Small savings lead to big achievements.
+                </div>
+
+                <button onclick="sendReminder()">
+                    Enable Reminder Notification
+                </button>
+            </div>
+
+            <div class="section">
+                <h2>💡 Savings Tip</h2>
+                <div class="result" id="tip">
+                    Save a small amount regularly.
+                    Consistency is the key to success!
+                </div>
+                <button onclick="newTip()">Get Another Tip</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 TEAM VORTEX | FinTech Savings Goal Assistant</p>
+    <p>Save Smart. Dream Big. Achieve More.</p>
+</footer>
+
+<script>
+
+let goal = JSON.parse(localStorage.getItem("vortexGoal")) || {
+    name: "",
+    target: 0,
+    saved: 0,
+    monthly: 0,
+    date: ""
+};
+
+function money(value) {
+    return "₹" + Number(value).toLocaleString("en-IN",
+    {maximumFractionDigits: 2});
+}
+
+function saveData() {
+    localStorage.setItem("vortexGoal", JSON.stringify(goal));
+}
+
+function setGoal() {
+
+    let name = document.getElementById("goalName").value.trim();
+    let target = Number(document.getElementById("target").value);
+    let saved = Number(document.getElementById("saved").value);
+    let monthly = Number(document.getElementById("monthly").value);
+    let date = document.getElementById("targetDate").value;
+
+    if (!name || target <= 0 || saved < 0 || monthly < 0 ||
+        saved > target || !date) {
+        alert("Please enter valid goal details.");
+        return;
+    }
+
+    if (new Date(date + "T23:59:59") < new Date()) {
+        alert("Please select a future target date.");
+        return;
+    }
+
+    goal = {name, target, saved, monthly, date};
+
+    saveData();
+    updateDashboard();
+
+    alert("Your savings goal has been created successfully!");
+}
+
+function addSavings() {
+
+    let amount = Number(document.getElementById("addAmount").value);
+
+    if (amount <= 0 || !Number.isFinite(amount) || !goal.target) {
+        alert("Please create a goal and enter a valid amount.");
+        return;
+    }
+
+    if (amount > goal.target - goal.saved) {
+        alert("Amount exceeds your remaining savings target.");
+        return;
+    }
+
+    goal.saved += amount;
+
+    saveData();
+    updateDashboard();
+
+    document.getElementById("addAmount").value = "";
+
+    alert("Savings added successfully! 🎉");
+}
+
+function updateDashboard() {
+
+    document.getElementById("goalTitle").innerText =
+        goal.name || "No Goal Created";
+
+    document.getElementById("targetDisplay").innerText =
+        money(goal.target);
+
+    document.getElementById("savedDisplay").innerText =
+        money(goal.saved);
+
+    let remaining = Math.max(0, goal.target - goal.saved);
+
+    document.getElementById("remainingDisplay").innerText =
+        money(remaining);
+
+    let percent = goal.target > 0
+        ? Math.min(100, (goal.saved / goal.target) * 100)
+        : 0;
+
+    document.getElementById("percentageDisplay").innerText =
+        percent.toFixed(1) + "%";
+
+    document.getElementById("progressBar").style.width =
+        percent + "%";
+
+    document.getElementById("savedText").innerText =
+        money(goal.saved) + " Saved";
+
+    document.getElementById("progressText").innerText =
+        percent.toFixed(1) + "%";
+
+    if (!goal.target) {
+        document.getElementById("calculation").innerText =
+            "Create a savings goal to see your calculation.";
+        return;
+    }
+
+    let today = new Date();
+    let deadline = new Date(goal.date + "T23:59:59");
+
+    let months = Math.max(1,
+        Math.ceil((deadline - today) / (1000 * 60 * 60 * 24 * 30.44))
+    );
+
+    let required = remaining / months;
+
+    let monthsNeeded = goal.monthly > 0
+        ? Math.ceil(remaining / goal.monthly)
+        : null;
+
+    let estimatedDate = monthsNeeded
+        ? new Date(today.getFullYear(), today.getMonth() + monthsNeeded, today.getDate())
+        : null;
+
+    let result = `
+        <strong>Remaining:</strong> ${money(remaining)}<br>
+        <strong>Monthly amount needed:</strong> ${money(required)}<br>
+        <strong>Planned monthly savings:</strong> ${money(goal.monthly)}<br>
+        <strong>Estimated completion:</strong>
+        ${monthsNeeded ? estimatedDate.toLocaleDateString("en-IN") : "Set a monthly savings amount"}
+    `;
+
+    if (remaining === 0) {
+        result = "🎉 Congratulations! You achieved your savings goal!";
+    } else if (goal.monthly > 0 && monthsNeeded > months) {
+        result += "<br><strong>Suggestion:</strong> Increase your monthly savings to reach your target date.";
+    } else if (goal.monthly >= required) {
+        result += "<br>✅ You are on track to reach your goal!";
+    } else {
+        result += "<br>💡 Try increasing your monthly savings.";
+    }
+
+    document.getElementById("calculation").innerHTML = result;
+
+    document.getElementById("reminderText").innerText =
+        remaining === 0
+        ? "Congratulations! Your savings goal is complete! 🎉"
+        : `Hey! Don't forget to save ${money(goal.monthly)} this month towards your ${goal.name} goal. Every rupee counts!`;
+}
+
+async function sendReminder() {
+
+    if (!goal.target) {
+        alert("Please create a savings goal first.");
+        return;
+    }
+
+    if (!("Notification" in window)) {
+        alert("Notifications are not supported by this browser.");
+        return;
+    }
+
+    let permission = Notification.permission;
+
+    if (permission === "default") {
+        permission = await Notification.requestPermission();
+    }
+
+    if (permission === "granted") {
+        new Notification("TEAM VORTEX - Savings Reminder", {
+            body: `Remember to save ${money(goal.monthly)} for your ${goal.name} goal!`
+        });
+    } else {
+        alert("Please allow notifications in your browser settings.");
+    }
+}
+
+const tips = [
+    "Save 20% of your income whenever possible.",
+    "Avoid unnecessary shopping and expenses.",
+    "Set a fixed amount for savings every month.",
+    "Track your expenses regularly.",
+    "Small savings today create a better future.",
+    "Avoid spending money on things you don't need."
+];
+
+function newTip() {
+    let random = Math.floor(Math.random() * tips.length);
+    document.getElementById("tip").innerText = tips[random];
+}
+
+// Load previously saved goal
+if (goal.target) {
+    document.getElementById("goalName").value = goal.name;
+    document.getElementById("target").value = goal.target;
+    document.getElementById("saved").value = goal.saved;
+    document.getElementById("monthly").value = goal.monthly;
+    document.getElementById("targetDate").value = goal.date;
+}
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
